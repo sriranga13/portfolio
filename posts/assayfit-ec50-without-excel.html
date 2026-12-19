@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07100e" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>EC50 without Excel: fitting dose-response curves you can defend | Sri Gorantla</title>
+<style>
+    :root{
+      --ink:#07100e; --ink-2:#0b1714; --panel:#10211c; --line:#274139;
+      --paper:#eef5ef; --muted:#a9b9b0; --lime:#b9f46a; --cyan:#63d8e8;
+      --max:1180px; --pad:clamp(20px,5vw,76px);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--ink);color:var(--paper);font-family:Manrope,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none} button{font:inherit;color:inherit}
+    .skip{position:fixed;left:16px;top:16px;z-index:100;background:var(--lime);color:#08100e;padding:10px 14px;border-radius:4px;opacity:0;pointer-events:none;transform:none}
+    .skip:focus{opacity:1;pointer-events:auto;transform:none}
+    .wrap{width:min(var(--max),calc(100% - var(--pad)*2));margin-inline:auto}
+    .mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.03em}
+    .nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:5px;padding:6px;background:rgba(7,16,14,.84);border:1px solid rgba(185,244,106,.16);border-radius:999px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+    .nav a{font:500 11px/1 "IBM Plex Mono",monospace;color:var(--muted);padding:10px 13px;border-radius:999px;transition:.2s}
+    .nav a:hover,.nav a.active{background:#172920;color:var(--lime)}
+    .nav .mail{background:var(--lime);color:#07100e;font-weight:600}
+    section{padding:clamp(88px,11vw,150px) 0}
+    .eyebrow{font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.22em;color:var(--lime);text-transform:uppercase}
+    .tagrow{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+    .back{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--muted);margin-bottom:30px}
+    .back:hover{color:var(--lime)}
+    .draft-banner{background:rgba(185,244,106,.07);border:1px dashed rgba(185,244,106,.4);border-radius:8px;padding:14px 18px;margin:26px 0;font-size:14px;color:var(--muted)}
+    .prose{max-width:760px;font-size:17.5px;color:#d7e3dc}
+    .prose h2{font-size:26px;letter-spacing:-.02em;margin:52px 0 16px;color:var(--paper)}
+    .prose p{margin:0 0 20px}
+    .prose code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:rgba(185,244,106,.08);border:1px solid rgba(185,244,106,.18);border-radius:5px;padding:2px 7px;color:var(--lime)}
+    .prose a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+    .post-hero-meta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:18px 0 44px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Page sections">
+    <a href="../index.html">Home</a><a href="../index.html#about">About</a><a href="../index.html#expertise">Expertise</a><a href="../index.html#work">Work</a><a href="../index.html#career">Career</a><a href="../blogs/" class="active" aria-current="page">Writing</a><a class="mail" href="../index.html#contact">Contact</a>
+  </nav>
+  <main id="main">
+    <section>
+      <div class="wrap">
+        <a class="back" href="../../blogs/">&larr; ALL POSTS</a>
+        <div class="eyebrow">ASSAY ANALYSIS</div>
+        <h1 style="font-size:clamp(40px,6vw,76px);line-height:.95;letter-spacing:-.06em;margin:14px 0 0;max-width:900px;font-weight:800">EC50 without Excel: fitting dose-response curves you can defend</h1>
+        <div class="post-hero-meta">
+          <span class="date" style="font:500 11px/1.4 'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.08em">DEC 19, 2026</span>
+          <div class="tagrow"><span class="tag">DOSE-RESPONSE</span><span class="tag">EC50</span><span class="tag">ASSAY ANALYSIS</span><span class="tag">OPEN SOURCE</span></div>
+        </div>
+        <div class="prose">
+<p>Most EC50 values in a screening deck were born in a spreadsheet: a trendline dragged across eight points, a solver run nobody saved, a number copied into a deck with no record of the model behind it. The number might be right. Nobody can check. When a potency call is questioned in review, "Excel said so" is not a method section.</p>
+<h2>The model is the 4PL, and the model is the point</h2>
+<p>A four-parameter logistic <code>bottom + (top - bottom) / (1 + 10^((logEC50 - x) * hillslope))</code> is the standard dose-response shape for a reason: bottom and top are the assay's floor and ceiling, EC50 is the midpoint on a log-dose axis, and the hillslope describes how sharp the transition is. Fitting all four from the data, instead of pinning the top to 100 because the spreadsheet template says so, is what makes the EC50 comparable across plates, days, and instruments.</p>
+<h2>Fit in log dose, start from many places</h2>
+<p>Two habits make a fit defensible. First, fit in log10 dose: concentrations span orders of magnitude, and a linear-dose fit lets the highest doses bully the curve. Second, never trust a single starting guess. A nonlinear fit can settle into a local minimum that looks plausible and is wrong. I run a multi-start grid over EC50 guesses and hillslope signs, then keep the best sum of squared errors. It is deterministic: same input, same answer, every time.</p>
+<h2>Report the fit, not just the number</h2>
+<p>An EC50 without goodness of fit is a rumor. Report R-squared and RMSE alongside it, and the residuals per point, so a bad point shows up instead of hiding inside the average. An EC50 without an interval is a point guess: a bootstrap over resampled residuals gives a 95% confidence interval, so the potency call carries its own uncertainty instead of pretending the estimate is exact. When choosing between 3PL, 4PL, and 5PL on the same data, compare AICc (the small-sample corrected AIC, since a plate curve has maybe ten points and plain AIC under-penalizes extra parameters at that size) and prefer the simpler model unless the extra parameter clearly wins. A 5PL asymmetry term that buys you 0.001 of R-squared is overfitting, not insight. assayfit's <code>--compare</code> mode fits all three and reports the ranking with Akaike weights, so the choice is a number you can show, not a vibe.</p>
+<h2>Invert the curve, carefully</h2>
+<p>The question is often the reverse: given a target response, what dose produces it? The 4PL inverts in closed form, but only inside the (bottom, top) range. Asking for a response above the top asymptote is not a computation problem, it is an assay problem, and the tool should say so instead of returning a nonsense number.</p>
+<h2>The fitter, as a tool</h2>
+<p>I packaged this into <strong>assayfit</strong>: a zero-dependency Python library and CLI that reads a dose-response CSV, fits 3PL, 4PL, or 5PL, and reports EC50, R-squared, RMSE, and AIC, with <code>--predict</code> to invert the curve, <code>--bootstrap</code> for a 95% confidence interval on EC50, and <code>--weight 1/y2</code> for weighted least squares when the measurement error grows with the signal (the usual plate-reader case: the noisy top of the curve should not dominate the EC50), plus <code>--compare</code> to rank 3PL/4PL/5PL by AICc instead of picking a model by habit, <code>--curve-out</code> to export the fitted curve as a log-spaced CSV you can plot against the raw points (a fit you can see is a fit you can trust), and <code>--group-by compound</code> to fit every compound in a plate export in one pass, one curve per group, with failures reported per group instead of aborting the batch, plus <code>--ecx 10,50,90</code> for the dose at any effect level (EC10 and EC90 next to the EC50, ordered the same way on inhibition curves, where they read as IC values). Non-numeric rows (<code>ND</code>, <code>BQL</code>) are skipped and counted, never coerced to zero. It pairs with <strong>plateqc</strong> (is this plate trustworthy?) and <strong>lims-etl</strong> (normalize the export first): QC the plate, clean the export, fit the curve, and every step is a command you can put in a pipeline instead of a spreadsheet you hope someone saved. The test suite is 92 tests, all passing.</p>
+<p>92 tests, all green, stdlib only. Install it with <code>pip install assayfit</code> (<a href="https://pypi.org/project/assayfit/">PyPI</a>), and the code is at <a href="https://github.com/sriranga13/Assayfit">github.com/sriranga13/Assayfit</a>. If your curves fail in a way the fitter does not catch, that is the issue I want to hear about.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
